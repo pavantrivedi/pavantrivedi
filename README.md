@@ -1,59 +1,36 @@
-# Hi, I'm Pavan Trivedi
+<a href="https://pavantrivedi.github.io"><img src="https://pavantrivedi.github.io/assets/og.png" alt="Pavan Trivedi, Senior DevOps Engineer: I make deployments boring. Six projects, one delivery pipeline: provision, build and scan, deliver, harden, observe, serve models." width="100%"></a>
 
-**Senior DevOps Engineer** · Gujarat, India · Infynno Solutions
+**Senior DevOps Engineer at Infynno Solutions, Gujarat, India.** I build the platforms that let teams ship to
+AWS and Azure without surprises: infrastructure as code, Kubernetes, delivery pipelines, monitoring, and
+self-hosted LLM inference.
 
-🌐 **Portfolio:** [pavantrivedi.github.io](https://pavantrivedi.github.io)
+Every project below is open source and **deployed and tested by CI on every push**. The badges are live.
 
-I design and run cloud infrastructure and delivery pipelines on **AWS and Azure**: infrastructure as code with Terraform, containers on Docker and Kubernetes (Helm), and CI/CD that ships safely and repeatably.
+[Portfolio](https://pavantrivedi.github.io) | [Email](mailto:pavantrivedi2001@gmail.com)
 
-My focus is making deployments boring: versioned, reviewed, scanned, and easy to roll back.
+## Projects
 
-## How I ship
+| Project | What CI proves on every push | Status |
+| --- | --- | --- |
+| [**llm-inference-platform**](https://github.com/pavantrivedi/llm-inference-platform)<br>Self-hosted LLM inference on Kubernetes behind an OpenAI-compatible gateway | Deploys to Kubernetes, pulls a real model, load-tests it and fails the build if the SLO is missed. Last run: 111 requests, 0% errors, p95 2.4 s on a CPU-only runner | [![ci](https://github.com/pavantrivedi/llm-inference-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/pavantrivedi/llm-inference-platform/actions/workflows/ci.yml) |
+| [**k8s-gitops-platform**](https://github.com/pavantrivedi/k8s-gitops-platform)<br>Hardened Helm chart, Kustomize baseline, Argo CD app-of-apps | Installs on a kind cluster with the `restricted` Pod Security Standard enforced; manifests and Argo CD resources schema-checked | [![ci](https://github.com/pavantrivedi/k8s-gitops-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/pavantrivedi/k8s-gitops-platform/actions/workflows/ci.yml) |
+| [**observability-stack**](https://github.com/pavantrivedi/observability-stack)<br>Prometheus, Alertmanager and Grafana with SLO burn-rate alerting | Alert rules unit-tested with `promtool`; the whole stack starts and an alert is proven to reach its receiver | [![ci](https://github.com/pavantrivedi/observability-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/pavantrivedi/observability-stack/actions/workflows/ci.yml) |
+| [**aws-terraform-foundation**](https://github.com/pavantrivedi/aws-terraform-foundation)<br>Terraform modules for a VPC, load balancer and Auto Scaling group | Formatted, validated, linted with TFLint and scanned with Checkov | [![ci](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml) |
+| [**ansible-server-baseline**](https://github.com/pavantrivedi/ansible-server-baseline)<br>Secure, monitored Ubuntu baseline with lock-out guards | Converges a real Ubuntu machine, then re-runs and fails unless nothing changed | [![ci](https://github.com/pavantrivedi/ansible-server-baseline/actions/workflows/ci.yml/badge.svg)](https://github.com/pavantrivedi/ansible-server-baseline/actions/workflows/ci.yml) |
+| [**cicd-pipelines**](https://github.com/pavantrivedi/cicd-pipelines)<br>Reusable build, scan and push workflow, plus Jenkins and Azure Pipelines templates | The demo service is tested, built and scanned with Trivy; images with fixable HIGH or CRITICAL findings never reach the registry | [![ci](https://github.com/pavantrivedi/cicd-pipelines/actions/workflows/ci.yml/badge.svg)](https://github.com/pavantrivedi/cicd-pipelines/actions/workflows/ci.yml) |
 
-```mermaid
-flowchart LR
-    A[Pull request] --> B[Format, lint, validate]
-    B --> C[Unit tests]
-    C --> D[Build image]
-    D --> E[Vulnerability scan]
-    E -->|clean| F[Push to registry]
-    E -->|HIGH / CRITICAL| X[Fail the build]
-    F --> G[Deploy: dev → staging → prod]
-```
+## How I work
 
-## What I work with
+- **Prove it in the pipeline.** If a check matters, it runs on every change. A green build should mean the thing works.
+- **Secure by default.** Non-root containers, least-privilege networking, pinned versions, scanned images.
+- **Alert on what users feel.** Page on error budgets and real symptoms; everything else is a ticket.
+- **Write down the trade-offs.** Every project README lists what it does not do yet.
 
-| Area | Tools |
-|---|---|
-| Cloud | AWS, Azure |
-| Infrastructure as code | Terraform, CloudFormation |
-| Configuration management | Ansible |
-| Containers and orchestration | Docker, Kubernetes (EKS / AKS), Helm |
-| GitOps | Argo CD, Kustomize |
-| CI/CD | GitHub Actions, Jenkins, Azure Pipelines |
-| Observability | Prometheus, Alertmanager, Grafana, k6 |
-| AI infrastructure | Ollama, OpenAI-compatible gateways, LLM serving on Kubernetes |
-| Quality and security | Trivy, Checkov, TFLint |
-| Hosting and deployment | AWS Amplify, Dokploy |
-| Scripting | Bash, Python |
+## Toolbox
 
-## Featured projects
+**Cloud:** AWS, Azure &nbsp; **Infrastructure as code:** Terraform, Ansible, CloudFormation &nbsp;
+**Kubernetes:** EKS, AKS, Helm, Kustomize, Argo CD &nbsp; **CI/CD:** GitHub Actions, Jenkins, Azure Pipelines &nbsp;
+**Observability:** Prometheus, Alertmanager, Grafana, k6 &nbsp; **Security:** Trivy, Checkov, TFLint &nbsp;
+**AI infrastructure:** Ollama, OpenAI-compatible gateways &nbsp; **Also:** AWS Amplify, Dokploy, Bash, Python
 
-Every project below is deployed and tested by CI on each push, so a green badge means it works, not just that it compiles.
-
-
-| Project | What it shows |
-|---|---|
-| [llm-inference-platform](https://github.com/pavantrivedi/llm-inference-platform) | Self-hosted LLM inference on Kubernetes, run like a production service. An OpenAI-compatible gateway adds API keys, per-client rate limits and token-level metrics in front of Ollama. CI deploys it to a cluster, sends real prompts and fails the build if a k6 load test misses the latency SLO |
-| [k8s-gitops-platform](https://github.com/pavantrivedi/k8s-gitops-platform) | A GitOps reference platform: a hardened Helm chart (restricted Pod Security, PDB, HPA, NetworkPolicy), Kustomize namespace baseline, and Argo CD app-of-apps. CI deploys it to a throwaway kind cluster on every pull request |
-| [observability-stack](https://github.com/pavantrivedi/observability-stack) | Prometheus, Alertmanager and Grafana with SLO burn-rate alerting. The alert rules are unit-tested with `promtool`, every alert has a runbook, and CI proves an alert reaches its receiver |
-| [aws-terraform-foundation](https://github.com/pavantrivedi/aws-terraform-foundation) | Modular Terraform: VPC, ALB and an Auto Scaling group with no SSH, IMDSv2 and encrypted volumes, plus a CI pipeline that formats, validates, lints and scans every change |
-| [ansible-server-baseline](https://github.com/pavantrivedi/ansible-server-baseline) | Ansible roles for a secure, monitored Ubuntu baseline: key-only SSH with lock-out guards, default-deny firewall, fail2ban and node_exporter. CI converges a real machine, then re-runs to prove nothing changes |
-| [cicd-pipelines](https://github.com/pavantrivedi/cicd-pipelines) | A reusable build → scan → push workflow for GitHub Actions, with equivalent Jenkins and Azure Pipelines templates |
-
-## Get in touch
-
-- Portfolio: <https://pavantrivedi.github.io>
-- Email: pavantrivedi2001@gmail.com
-
-<sub>Open to Senior DevOps / Platform roles. I'm always learning, especially around Kubernetes platforms, GitOps, observability and AI infrastructure.</sub>
+<sub>Open to senior DevOps, platform and SRE roles, in India or remote.</sub>
