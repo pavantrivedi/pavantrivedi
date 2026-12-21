@@ -1,7 +1,7 @@
 <a href="https://pavantrivedi.github.io"><img src="assets/banner.svg" alt="Pavan Trivedi, Senior DevOps Engineer. I make deployments boring. Seven projects, one delivery pipeline: provision, build and scan, deliver, harden, observe, serve models." width="100%"></a>
 
 <p align="center">
-[![Portfolio](https://img.shields.io/badge/Portfolio-pavantrivedi.github.io-14213d?style=for-the-badge)](https://pavantrivedi.github.io) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Pavan_Trivedi-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/pavan-trivedi-85052818b/) [![Email](https://img.shields.io/badge/Email-pavantrivedi2001%40gmail.com-1f883d?style=for-the-badge)](mailto:pavantrivedi2001@gmail.com)
+<a href="https://pavantrivedi.github.io"><img src="https://img.shields.io/badge/Portfolio-pavantrivedi.github.io-14213d?style=for-the-badge" alt="Portfolio" height="28"></a> <a href="https://www.linkedin.com/in/pavan-trivedi-85052818b/"><img src="https://img.shields.io/badge/LinkedIn-Pavan_Trivedi-0A66C2?style=for-the-badge" alt="LinkedIn" height="28"></a> <a href="mailto:pavantrivedi2001@gmail.com"><img src="https://img.shields.io/badge/Email-pavantrivedi2001%40gmail.com-1f883d?style=for-the-badge" alt="Email" height="28"></a>
 </p>
 
 Senior DevOps engineer in Ahmedabad, India, currently at Infynno Solutions. 4+ years building and running
